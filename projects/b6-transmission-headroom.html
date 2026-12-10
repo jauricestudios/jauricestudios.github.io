@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Independent energy and commodity market research by Jaurice O’Connor." name="description"/><title>B6 transmission headroom and Scottish wind balancing | Jaurice O’Connor</title><link href="../assets/charcoal.css" rel="stylesheet"/><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]]}};</script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="shell nav"><a class="name" href="../index.html">Jaurice O’Connor</a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a aria-current="page" href="../research.html">Research</a><a href="../about.html">About</a><a href="https://github.com/jauricestudios">GitHub</a><a href="https://www.linkedin.com/in/jaurice-o-814a79373/">LinkedIn</a></nav></div></header><main class="shell" id="main"><p class="bread"><a href="../research.html">Research</a> / GB POWER</p><section class="hero article-hero"><p class="kicker">GB POWER · HISTORICAL MODELLING</p><h1>B6 transmission headroom and Scottish wind balancing</h1><p class="lead">Does day-ahead B6 headroom add predictive information beyond wind, demand and calendar variables? In the historical evaluation, adding headroom increased event-model ROC AUC from 0.817 to 0.862. Point-in-time availability remains unverified.</p><div class="links"><a href="#full-research">Full analysis ↓</a></div></section><section class="section"><h2>Principal results</h2><p class="note">Retrospective benchmark. The original October report has documented corrections. Read the corrections alongside the report; B6 point-in-time availability is unverified, and the model-ready export is not included.</p><div class="split"><figure class="figure"><img alt="b6 benchmark auc" src="../assets/summary/b6-benchmark-auc.png"/><figcaption>Historical classifier discrimination; all models use the same previously examined evaluation period.</figcaption></figure><figure class="figure"><img alt="b6 auc uncertainty" src="../assets/summary/b6-auc-uncertainty.png"/><figcaption>Reported paired day-level bootstrap interval; not prospective validation.</figcaption></figure></div></section><section class="section reading" id="full-research"><p><strong>Commercial question:</strong> When does Scottish wind generation face greater transmission-management risk?</p>
+<p><strong>Empirical question:</strong> Does published day-ahead B6/SCOTEX transmission headroom add historical predictive information about later Scottish downward wind Balancing Mechanism (BM) actions, beyond forecast wind, demand and calendar conditions?</p>
+<p>Britain generates substantial wind power in Scotland, while much of its electricity demand is farther south. The transmission system cannot always accommodate the resulting north–south transfers. I investigated whether NESO's B6 boundary forecasts contain a useful signal about subsequent Scottish wind reductions, <strong>without assuming that every downward wind action was caused by B6</strong>.</p>
+<blockquote>
+<p><strong>Main finding:</strong> On the historical periods with verified wind forecasts, adding B6 headroom improved prediction of whether <em>any</em> mapped Scottish wind downward BM action occurred. The benefit persisted when I strengthened the wind-and-demand baseline. It was smaller for predicting the exact size of the action. The study is retrospective; it does not establish a fully operational day-ahead forecasting system.</p>
+</blockquote>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align:right">Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descriptive B6/Scottish wind sample</td>
+<td style="text-align:right"><strong>42,332</strong> settlement periods</td>
+</tr>
+<tr>
+<td>Verified-wind modelling sample</td>
+<td style="text-align:right"><strong>31,532</strong> settlement periods</td>
+</tr>
+<tr>
+<td>Earlier training sample</td>
+<td style="text-align:right"><strong>25,198</strong> periods, 525 represented days</td>
+</tr>
+<tr>
+<td>Later evaluation sample</td>
+<td style="text-align:right"><strong>6,334</strong> periods, 132 represented days</td>
+</tr>
+<tr>
+<td>Original event model: AUC, without → with B6</td>
+<td style="text-align:right"><strong>0.8171 → 0.8622</strong></td>
+</tr>
+<tr>
+<td>Nonlinear benchmark: AUC, without → with B6</td>
+<td style="text-align:right"><strong>0.8171 → 0.8654</strong></td>
+</tr>
+<tr>
+<td>Original two-part volume forecast: MAE, without → with B6</td>
+<td style="text-align:right"><strong>899.8 → 860.1 MW</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The later evaluation observations span <strong>7 October 2025 to 23 April 2026</strong>, but only <strong>132 of 199 calendar days</strong> are represented. The evaluation period was inspected during research development, so all model comparisons reported below are <strong>exploratory</strong>, not a genuinely untouched prospective validation.</p>
+<h2>Relationship to existing industry and research work</h2>
+<p>The physical mechanism is <strong>not a new discovery</strong>. NESO's <a href="https://www.neso.energy/publications/electricity-ten-year-statement-etys/electricity-transmission-network-requirements/scottish-boundaries">Scottish boundary analysis</a> documents the importance of north–south transfers, including B6 and other Scottish boundaries. Commercial work also connects transmission constraints to balancing actions: for example, <a href="https://docs.modoenergy.com/pages/oct-2026/uk-europe/technical/bm_technical/">Modo Energy's published Balancing Mechanism methodology</a> models constraint severity and balancing volumes using boundary-flow and capability information. Existing academic analysis, including <a href="https://www.mdpi.com/1996-1073/18/11/2777"><em>Investigating Wind Energy Curtailment in Scotland</em> (2025)</a>, likewise addresses Scottish wind curtailment.</p>
+<p>This project therefore <strong>does not claim to be the first to connect B6 constraints, Scottish wind and balancing actions</strong>, nor does it establish a novel physical theory. Its narrower contribution is a documented, independently rerun historical test of <em>whether B6 headroom adds incremental predictive information for mapped Scottish-wind downward BM actions, beyond the tested wind, demand and calendar baselines</em>. This comparison is not a comprehensive benchmark against commercial forecasting systems, and its point-in-time limitations remain material.</p>
+<h2>1. What B6 headroom means</h2>
+<p>B6 is a key transmission boundary between Scotland and England. For settlement period \(t\), I use NESO's published forecast boundary flow and limit to calculate:</p>
+<p>$$
+H_t^{B6}=L_t^{B6}-F_t^{B6}
+$$</p>
+<p>Here \(L_t^{B6}\) is the published transfer limit and \(F_t^{B6}\) is the forecast flow in the published positive direction. Lower headroom suggests a tighter forecast transfer position. <strong>Negative published headroom is not proof of a realised physical overload</strong>: forecast flow, network management and actual dispatch are different things.</p>
+<p><img alt="Distribution of day-ahead B6 headroom" src="b6-transmission-headroom/assets/b6-headroom-distribution.png"/></p>
+<p>The outcome is the total downward BM action recorded for mapped Scottish wind Balancing Mechanism Units (BMUs) in each settlement period. For the event model, the target equals one whenever that recorded downward volume is positive. <strong>It does not label which action was caused by B6</strong>, and it does not distinguish trivial from unusually large events.</p>
+<h2>2. Reconstructing the data</h2>
+<p>I combined NESO's day-ahead constraint flows and limits, wind forecasts, demand forecasts, Scottish wind BMU mappings and accepted wind BM actions. Data were organised in PostgreSQL <code>raw</code>, <code>core</code>, <code>audit</code> and <code>mart</code> layers. The principal modelling dataset is <code>mart.model_verified_wind</code>.</p>
+<p>The initial NESO constraint file contained <strong>728,529 rows across 31 constraint groups</strong>. The SCOTEX/B6 data underwent exact-duplicate handling, completeness checks and settlement-period alignment. I focus the main investigation on the methodology regime <strong>from 22 April 2024</strong>, when NESO changed its published day-ahead flow approach.</p>
+<p><strong>Important data-engineering finding from the final audit:</strong> The raw data retain both occurrences of the autumn repeated clock hour, but the downstream transformation from <code>mart.scotex_primary_sample</code> to <code>mart.b6_primary_sp</code> excludes both audited 50-period autumn clock-change dates. Both 46-period spring clock-change dates survive. The original transformation SQL is unavailable, so the precise faulty rule has not been recovered. I report this explicitly rather than describing the full pipeline as DST-complete.</p>
+<h2>3. The descriptive pattern—and why controls matter</h2>
+<p>In the descriptive sample, lower B6 headroom is associated with more downward Scottish wind activity. For example, the lowest-headroom decile has a <strong>99.8%</strong> event rate and average downward BOA volume of <strong>3,638 MW</strong>, compared with <strong>20.4%</strong> and <strong>189 MW</strong> in decile nine. The highest-headroom decile rebounds, partly coinciding with unusual high-limit states and opposite-direction flows; the relationship is not simply monotonic across all regimes.</p>
+<p><img alt="Event rate by B6 headroom decile" src="b6-transmission-headroom/assets/event-rate-by-headroom-decile.png"/></p>
+<p>But strong wind can simultaneously increase potential north–south transfers and increase the wind generation available to be turned down. That is why the descriptive association alone cannot show that B6 contains <em>additional</em> predictive information. The main test controls for wind, demand and calendar information.</p>
+<p>In the highest forecast-wind grouping, an event is already recorded in almost every observed period, so additional signals have little room to improve binary event prediction. This is a reason to examine performance by operating conditions rather than assume one fixed threshold applies every day.</p>
+<p><img alt="Event occurrence within wind groups" src="b6-transmission-headroom/assets/event-rate-within-wind-quintiles.png"/></p>
+<h2>4. Predictive comparison</h2>
+<p>The original analysis compares logistic classifiers using forecast wind, forecast demand and calendar variables (M0) against the same specification with B6 headroom added (M1). After reproducing that result from the recovered PostgreSQL model export, I challenged it with a nonlinear wind-and-demand baseline (M2) and its B6-enhanced equivalent (M3). M4 lets the B6 relationship be nonlinear and adds an indicator for the unusual 10,000 MW limit regime.</p>
+<p>All models use the <strong>same chronological training and evaluation split</strong>. The additional models were evaluated on a period already examined during development; M4 must not be presented as a fresh confirmatory model-selection winner.</p>
+<table>
+<thead>
+<tr>
+<th>Event model</th>
+<th style="text-align:right">ROC AUC ↑</th>
+<th style="text-align:right">Average precision ↑</th>
+<th style="text-align:right">Brier ↓</th>
+<th style="text-align:right">Log loss ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0 — Original controls</td>
+<td style="text-align:right">0.8171</td>
+<td style="text-align:right">0.9088</td>
+<td style="text-align:right">0.1720</td>
+<td style="text-align:right">0.5302</td>
+</tr>
+<tr>
+<td>M1 — Original controls + B6</td>
+<td style="text-align:right"><strong>0.8622</strong></td>
+<td style="text-align:right"><strong>0.9359</strong></td>
+<td style="text-align:right"><strong>0.1494</strong></td>
+<td style="text-align:right"><strong>0.4748</strong></td>
+</tr>
+<tr>
+<td>M2 — Nonlinear controls</td>
+<td style="text-align:right">0.8171</td>
+<td style="text-align:right">0.9101</td>
+<td style="text-align:right">0.1689</td>
+<td style="text-align:right">0.5085</td>
+</tr>
+<tr>
+<td>M3 — Nonlinear controls + B6</td>
+<td style="text-align:right"><strong>0.8654</strong></td>
+<td style="text-align:right"><strong>0.9369</strong></td>
+<td style="text-align:right"><strong>0.1444</strong></td>
+<td style="text-align:right"><strong>0.4568</strong></td>
+</tr>
+<tr>
+<td>M4 — Nonlinear controls + flexible B6</td>
+<td style="text-align:right">0.8791</td>
+<td style="text-align:right">0.9436</td>
+<td style="text-align:right">0.1354</td>
+<td style="text-align:right">0.4334</td>
+</tr>
+</tbody>
+</table>
+<p>Relative to M2, adding B6 in M3 improves AUC by <strong>0.0483</strong>. A paired, day-level bootstrap with 500 resamples gives an <em>approximate</em> 95% interval of <strong>+0.0266 to +0.0733</strong> on this evaluation sample. That interval does not account for the evaluation period's repeated inspection or guarantee out-of-period performance.</p>
+<p>A separate histogram gradient-boosting comparison also improved when B6 was added (AUC <strong>0.8058 → 0.8761</strong>). That supports the conclusion that the observed B6 gain is not exclusive to one logistic specification. It does <strong>not</strong> establish superiority to every possible benchmark.</p>
+<h3>Performance varies by conditions</h3>
+<p>The improvement is uneven. B6 adds comparatively little probability-accuracy improvement in the highest wind group, where downward actions are already very common. Month-by-month results also vary, and October/November have particularly limited date coverage. The model should not be marketed as equally useful across all operating regimes.</p>
+<h2>5. Predicting the volume is a harder problem</h2>
+<p>The original research also used a two-part model: a calibrated probability of any downward action multiplied by the expected volume conditional on an action occurring. The original comparison gave <strong>899.8 MW</strong> mean absolute error without B6 against <strong>860.1 MW</strong> with B6, an improvement of approximately <strong>4.4%</strong>. The later evaluation-period B6 forecast nevertheless overpredicted mean volume (approximately <strong>1,780 MW forecast</strong> against <strong>1,549 MW observed</strong>).</p>
+<p>These volume results come from the <strong>original research notebook/report</strong>. The new independently rerun benchmark package tests <strong>event occurrence</strong>, not a new, stronger two-part volume comparison. We should not transfer the new event-model robustness results to the volume model.</p>
+<p><img alt="Probability calibration diagnostic from original research" src="b6-transmission-headroom/assets/event-probability-calibration.png"/></p>
+<h2>6. What we learned during the final audit</h2>
+<p>The full modelling mart contains <strong>42,332</strong> periods; the verified-wind mart contains <strong>31,532</strong>. During the later evaluation window, <strong>67 of 199 calendar days are absent</strong> from the verified-wind model:</p>
+<ul>
+<li><strong>62 days (2,976 periods)</strong> occur in the full mart but have no qualifying previous-day wind forecasts in the retained wind source. Later-dated records were not used to fill this gap.</li>
+<li><strong>Five additional dates</strong> are absent from the full B6 mart. Four relate to missing/incomplete B6 source records; 26 October 2025 contains 50 usable raw B6 observations but is excluded by the autumn clock-change processing issue.</li>
+</ul>
+<p>The included and excluded full-mart evaluation periods are not identical. Included periods have a downward-BOA event rate of <strong>69.1%</strong>, compared with <strong>65.5%</strong> in the excluded periods; mean B6 headroom is approximately <strong>234 MW</strong> versus <strong>797 MW</strong>. This raises a <strong>sample-selection concern</strong>, not proof of biased model results. The reported predictive performance applies to the observed subset, not necessarily all days in the calendar interval.</p>
+<p>For each retained model observation, the stored wind and value-matched demand forecasts passed a candidate <strong>18:00 Europe/London previous-day</strong> timestamp check; wind timestamps were interpreted as UTC. This is a timestamp ordering check, <strong>not proof that each forecast was publicly accessible at that exact time</strong>.</p>
+<p>Most importantly, the historical <strong>first-publication and revision history for B6 flows/limits is unverified</strong>. The raw B6 CSV has delivery-time fields but no observation-level historical release timestamps. NESO's stated approximate weekday publication target cannot certify every historical snapshot. Accordingly, this research establishes <strong>retrospective predictive information</strong>, not a point-in-time validated trading or dispatch system.</p>
+<p>For the full validation trail, see the <a href="https://github.com/jauricestudios/jauricestudios.github.io/blob/main/projects/b6-transmission-headroom/docs/methods_and_audit.md">methods and limitations appendix</a>.</p>
+<h2>7. Commercial interpretation and boundaries</h2>
+<p>The practical interpretation is that publicly described day-ahead transmission conditions contain useful <em>historical information</em> about whether Scottish downward wind balancing actions occur, even after accounting for system-wide wind and demand forecasts. It suggests a direction for further constraint-risk monitoring, not a demonstrated trading strategy, financial saving or validated forecast at a fixed daily decision time.</p>
+<p>This matters because predicting <strong>whether</strong> downward balancing occurs is different from identifying <strong>how much</strong> curtailment is materially costly, <strong>which boundary</strong> caused an action, or <strong>who</strong> bears a financial consequence.</p>
+<p><strong>What this research does not establish:</strong> B6-caused BOA attribution; physical line overload; generator-specific instruction prediction; an economically optimised action rule; live day-ahead availability for every historical date; or future forecasting performance.</p>
+<h2>Reproduce and inspect</h2>
+<ul>
+<li><a href="https://github.com/jauricestudios/jauricestudios.github.io/blob/main/projects/b6-transmission-headroom/01_b6_analysis.ipynb">Original Jupyter notebook</a></li>
+<li><a href="b6-transmission-headroom/B6_report.pdf">Original full research report (PDF)</a> — dated 2 October 2026; see the <a href="https://github.com/jauricestudios/jauricestudios.github.io/blob/main/projects/b6-transmission-headroom/docs/errata_to_2026_report.md">subsequent corrections and qualifications</a></li>
+<li><a href="https://github.com/jauricestudios/jauricestudios.github.io/blob/main/projects/b6-transmission-headroom/README.md">Benchmark reproduction instructions</a></li>
+<li><a href="https://github.com/jauricestudios/jauricestudios.github.io/blob/main/projects/b6-transmission-headroom/docs/methods_and_audit.md">Technical audit and provenance</a></li>
+</ul>
+<p><strong>Reproducibility scope:</strong> The independent benchmark can be rerun from the exported model-ready CSV and Python scripts <strong>when that CSV is provided locally</strong>. The public publication patch does not redistribute the derived input data until the relevant permissions and attribution are reviewed. The original ad hoc PostgreSQL SQL used to populate the intermediate tables was not recovered; this is <strong>not</strong> complete raw-to-model reproduction.</p>
+<h2>Primary data and context sources</h2>
+<ul>
+<li><a href="https://www.neso.energy/data-portal/day-ahead-constraint-flows-and-limits">NESO Day Ahead Constraint Flows and Limits</a></li>
+<li><a href="https://www.neso.energy/data-portal/day-ahead-wind-forecast/historic_day_ahead_wind_forecasts">NESO Historic Day Ahead Wind Forecasts</a></li>
+<li><a href="https://www.neso.energy/data-portal/wind-bmu-boa-volumes">NESO Wind BMU BOA Volumes</a></li>
+<li><a href="https://www.neso.energy/data-portal/day-ahead-half-hourly-demand-forecast-performance">NESO Day Ahead Half Hourly Demand Forecast Performance</a></li>
+<li><a href="https://www.neso.energy/publications/electricity-ten-year-statement-etys/electricity-transmission-network-requirements/scottish-boundaries">NESO Electricity Ten Year Statement — Scottish boundaries</a></li>
+<li><a href="https://bscdocs.elexon.co.uk/guidance-notes/the-balancing-and-settlement-code-bsc-arrangements">Elexon BSC arrangements</a></li>
+</ul>
+</section></main><footer><div class="shell foot"><span>Jaurice O’Connor · 2026</span><span>Independent research</span></div></footer></body></html>

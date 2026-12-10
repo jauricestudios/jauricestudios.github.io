@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Independent energy and commodity market research by Jaurice O’Connor." name="description"/><title>Norwegian gas outages and TTF | Jaurice O’Connor</title><link href="../assets/charcoal.css" rel="stylesheet"/><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]]}};</script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="shell nav"><a class="name" href="../index.html">Jaurice O’Connor</a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a aria-current="page" href="../research.html">Research</a><a href="../about.html">About</a><a href="https://github.com/jauricestudios">GitHub</a><a href="https://www.linkedin.com/in/jaurice-o-814a79373/">LinkedIn</a></nav></div></header><main class="shell" id="main"><p class="bread"><a href="../research.html">Research</a> / EUROPEAN GAS</p><section class="hero article-hero"><p class="kicker">EUROPEAN GAS · EVENT STUDY</p><h1>Norwegian gas outages and TTF</h1><p class="lead">A reconstruction of Gassco outage announcements and daily TTF returns. Across 82 selected non-overlapping market anchors, the median post-anchor return was +0.057%; the reported bootstrap interval includes zero.</p><div class="links"><a href="#full-research">Full analysis ↓</a></div></section><section class="section"><h2>Principal results</h2><p class="note">Exploratory daily event-window analysis. The complete event-level and price pipeline has not been independently rerun; daily returns do not isolate announcement effects.</p><div class="split"><figure class="figure"><img alt="norway event funnel" src="../assets/summary/norway-event-funnel.png"/><figcaption>Reported event-selection counts; not a new event reconstruction.</figcaption></figure><figure class="figure"><img alt="norway return interval" src="../assets/summary/norway-return-interval.png"/><figcaption>Reported median and bootstrap interval; statistical independence is not established.</figcaption></figure></div></section><section class="section reading" id="full-research"><p><em>European Gas Markets · Python · PostgreSQL · Event Study</em></p>
+<h2>Research Question</h2>
+<p><strong>How do near-term TTF prices behave around first announcements of unplanned Norwegian gas outages, and do outage magnitude or publication timing help explain the observed movements?</strong></p>
+<p>Norwegian gas disruptions can change expectations of supply available to Europe. However, reported unavailable capacity does not necessarily represent an unexpected loss of gas. A disruption may already be anticipated, offset elsewhere in the Norwegian system or overshadowed by wider market developments.</p>
+<p>I reconstructed Gassco outage announcements using Python and PostgreSQL, aligned eligible first disclosures with observed TTF futures prices, and examined the distribution of daily returns around those announcements.</p>
+<h3>At a glance</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align:right">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gassco messages audited</td>
+<td style="text-align:right"><strong>376</strong></td>
+</tr>
+<tr>
+<td>Eligible first-revision announcements</td>
+<td style="text-align:right"><strong>166</strong></td>
+</tr>
+<tr>
+<td>Unique TTF market anchors</td>
+<td style="text-align:right"><strong>130</strong></td>
+</tr>
+<tr>
+<td>Non-overlapping analysis sample</td>
+<td style="text-align:right"><strong>82</strong></td>
+</tr>
+<tr>
+<td>Median post-anchor return</td>
+<td style="text-align:right"><strong>+0.057%</strong></td>
+</tr>
+<tr>
+<td>95% bootstrap interval</td>
+<td style="text-align:right"><strong>−0.526% to +0.925%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Main finding:</strong> The analysis does not identify a consistent directional TTF return across the selected daily event windows. Outage magnitude and publication timing also show little evidence of systematic associations with subsequent signed returns.</p>
+<p>These findings do not establish that Norwegian outages have no price impact. The study measures observed daily market movements rather than isolating the causal effect of each announcement.</p>
+<h2>Data Engineering &amp; Event Reconstruction</h2>
+<p>The first challenge was constructing a reliable event dataset from operational outage disclosures.</p>
+<p>Gassco publishes information about infrastructure disruptions, including affected assets, unavailable capacity, operational periods and subsequent revisions. Treating each message as a separate market event would risk counting repeated information as independent announcements.</p>
+<p>I developed a workflow that separates event reconstruction from market analysis.</p>
+<p><strong>Workflow</strong></p>
+<ol>
+<li><strong>Python ingestion:</strong> Preserve original source files and standardise identifiers, timestamps and capacity fields.</li>
+<li><strong>PostgreSQL validation:</strong> Examine revisions, capacity inconsistencies, publication timing and event eligibility.</li>
+<li><strong>Event reconstruction:</strong> Identify 166 eligible first-revision reduction announcements, excluding later updates from the primary event definition.</li>
+<li><strong>TTF alignment:</strong> Map disclosures onto an indexed series of observed futures prices.</li>
+<li><strong>Event consolidation:</strong> Combine announcements sharing the same market-date anchor.</li>
+<li><strong>Statistical analysis:</strong> Examine return distributions, outage magnitude, publication timing and overlapping-event sensitivity.</li>
+</ol>
+<h3>Event Funnel</h3>
+<table>
+<thead>
+<tr>
+<th>Analytical level</th>
+<th style="text-align:right">Observations</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eligible announcements</td>
+<td style="text-align:right"><strong>166</strong></td>
+<td>Preserve outage and disclosure characteristics</td>
+</tr>
+<tr>
+<td>Unique market anchors</td>
+<td style="text-align:right"><strong>130</strong></td>
+<td>Avoid duplicating identical price-return windows</td>
+</tr>
+<tr>
+<td>Non-overlapping anchors</td>
+<td style="text-align:right"><strong>82</strong></td>
+<td>Reduce overlap between selected return windows</td>
+</tr>
+</tbody>
+</table>
+<p>Of the 130 unique anchors, <strong>22 contain multiple eligible announcements</strong>, accounting for 58 individual disclosures.</p>
+<p>These announcements cannot be treated as independent observations of market behaviour when several share the same TTF return window.</p>
+<p>The analysis therefore retains announcement-level data for operational characteristics while consolidating observations at the market-date level.</p>
+<p>A further chronological selection requires at least three observed TTF price intervals between retained anchors, leaving 82 observations for exploratory statistical inference.</p>
+<p>This reduces mechanical overlap, although the selected sample remains dependent on the chronological selection rule.</p>
+<h2>TTF Validation &amp; Market Alignment</h2>
+<p>The latest TTF dataset contains <strong>591 unique vendor-labelled price observations</strong>, covering 1 July 2024 to 17 September 2026.</p>
+<p>The series comes from Investing.com's Dutch TTF continuous futures data. Validation examines numerical consistency, duplicate observations, OHLC relationships, calendar gaps and return calculations.</p>
+<p>Of the 166 eligible announcements:</p>
+<ul>
+<li><strong>117</strong> have a same-calendar-date TTF observation.</li>
+<li><strong>49</strong> require alignment to a subsequent observed market date.</li>
+<li>Of those 49, <strong>30</strong> move forward one calendar day, <strong>18</strong> move two days and <strong>one</strong> moves three days.</li>
+</ul>
+<h3>Why publication timing matters</h3>
+<p>Of the eligible announcements, <strong>110 were published after the reported operational outage start</strong>, while 56 were published before or at the start.</p>
+<p>The physical beginning of an outage and the arrival of new public information are therefore not necessarily the same event.</p>
+<p>The analysis uses first disclosure as the conceptual information event rather than assuming the operational start represents when the market first learns about the disruption.</p>
+<p>The primary return is calculated as:</p>
+<p>\[
+R_{i,[0,+1]}=100\ln\left(\frac{P_{a_i+1}}{P_{a_i}}\right)
+\]</p>
+<p>where \(P_{a_i}\) is the price at the assigned market anchor and \(P_{a_i+1}\) is the next observed price.</p>
+<p>Because the dataset contains daily observations rather than intraday quotations, this return cannot necessarily capture the entire market reaction following publication.</p>
+<h2>Empirical Results</h2>
+<h3>1. Distribution of TTF returns</h3>
+<p>Across the 130 unique market anchors, the reported median post-anchor return is <strong>+0.279%</strong>.</p>
+<p>The full sample is retained for descriptive analysis because some event windows overlap.</p>
+<p>The 82-anchor sample produces:</p>
+<table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th style="text-align:right">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Median return</td>
+<td style="text-align:right"><strong>+0.057%</strong></td>
+</tr>
+<tr>
+<td>Reported 95% bootstrap interval</td>
+<td style="text-align:right"><strong>−0.526% to +0.925%</strong></td>
+</tr>
+<tr>
+<td>Wilcoxon signed-rank p-value</td>
+<td style="text-align:right"><strong>0.689</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The reported interval includes zero, and the Wilcoxon test does not detect a systematic signed-rank shift away from zero.</p>
+<p>These results do not demonstrate that the underlying economic effect is zero. The bootstrap also treats the selected observations as independent, an assumption that is not fully established.</p>
+<p><img alt="Distribution of post-announcement TTF returns" src="../norway_ttf_event_study/charts/ttf_post_announcement_return_distribution.png"/></p>
+<p><em>Figure 1. Distribution of observed anchor-to-next-observation returns. Both positive and negative movements occur, with the sample median close to zero.</em></p>
+<h3>2. Outage magnitude and subsequent returns</h3>
+<p>I examined whether larger reported capacity reductions were associated with systematically different TTF returns.</p>
+<p>The analysis uses the largest individual communicated outage within each market anchor.</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align:right">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spearman rank correlation</td>
+<td style="text-align:right"><strong>+0.050</strong></td>
+</tr>
+<tr>
+<td>p-value</td>
+<td style="text-align:right"><strong>0.656</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The estimated monotonic relationship between outage magnitude and subsequent signed returns is close to zero.</p>
+<p><img alt="Outage magnitude versus subsequent TTF return" src="../norway_ttf_event_study/charts/outage_magnitude_vs_ttf_return.png"/></p>
+<p><em>Figure 2. Largest individual reported outage within each selected market anchor against the subsequent daily TTF return.</em></p>
+<p>Reported unavailable capacity is not equivalent to the unexpected aggregate loss of Norwegian gas supply. This distinction limits what can be inferred from the correlation.</p>
+<h3>3. Publication timing</h3>
+<p>The analysis also compares returns based on whether the largest outage announcement was published before or after its reported operational start.</p>
+<table>
+<thead>
+<tr>
+<th>Publication group</th>
+<th style="text-align:right">Median return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Published after operational start</td>
+<td style="text-align:right"><strong>−0.246%</strong></td>
+</tr>
+<tr>
+<td>Published before or at operational start</td>
+<td style="text-align:right"><strong>+0.753%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The Mann–Whitney test gives <strong>p = 0.496</strong>, providing little evidence of systematic rank separation between the groups.</p>
+<p>This comparison concerns publication relative to the physical outage start, not publication relative to a verified TTF closing-price timestamp.</p>
+<h3>4. Event versus non-event periods</h3>
+<p>To examine whether outage-associated market movements were unusual, I also compared their absolute returns with selected non-event TTF observations.</p>
+<table>
+<thead>
+<tr>
+<th>Sample</th>
+<th style="text-align:right">Mean absolute return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Event-associated anchors</td>
+<td style="text-align:right"><strong>2.40%</strong></td>
+</tr>
+<tr>
+<td>Selected non-event dates</td>
+<td style="text-align:right"><strong>2.72%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>In this descriptive comparison, event-associated windows do not exhibit larger average absolute returns.</p>
+<p>However, the comparison is not a fully matched counterfactual. Differences in volatility regimes, calendar conditions and competing market information may affect the results.</p>
+<h2>Commercial Interpretation</h2>
+<p>The central economic distinction is between <strong>headline unavailable capacity and the unexpected change in net Norwegian supply</strong>.</p>
+<p>A large outage may produce little observable price movement if the market already anticipated it, if production elsewhere offsets the disruption, or if other developments dominate.</p>
+<p>Conversely, a smaller disruption could be commercially important if it reveals an unexpected supply constraint during a period of tight European gas availability.</p>
+<p>For an energy-market analyst, the more useful question is therefore:</p>
+<p><strong>How much new supply information has reached the market, what alternatives are available, and how exposed is the European gas balance at that moment?</strong></p>
+<p>A stronger risk model would combine verified publication timing with actual Norwegian gas flows, affected infrastructure, outage duration, LNG availability, storage, weather and the TTF forward curve.</p>
+<p>The current study establishes an event-reconstruction and exploratory analytical framework, rather than a validated forecasting or trading model.</p>
+<h2>Limitations &amp; Further Research</h2>
+<p>Several limitations remain important:</p>
+<p><strong>Price observability:</strong> Daily prices cannot isolate an instantaneous announcement reaction. The Gassco publication timezone and precise vendor closing-price timestamp remain unverified.</p>
+<p><strong>Continuous futures construction:</strong> The historical TTF series is vendor-provided. Its contract-roll methodology and exact price definition have not been independently established.</p>
+<p><strong>Supply-shock measurement:</strong> Announced unavailable capacity does not directly measure realised lost gas flows or the unexpected information priced by market participants.</p>
+<p><strong>Sample selection:</strong> The 82-anchor sample reduces mechanical return overlap but depends on a chronological selection rule. Related outages, shared market news and changes in volatility regimes may still create statistical dependence.</p>
+<p><strong>Reproducibility:</strong> The latest findings are documented in the analysis notebooks, but the complete final dataset and upstream selection pipeline have not yet been independently rerun together.</p>
+<p>The next stage is to verify market-price chronology, test alternative non-overlapping event selections and develop a more closely matched non-event benchmark.</p>
+<p>These improvements would help establish whether Norwegian outage disclosures provide information beyond prevailing TTF volatility and wider European gas-market conditions.</p>
+<h2>Technical Repository</h2>
+<p>The Python, PostgreSQL and statistical-analysis workflow is documented in the technical repository, including market-data validation, event alignment and the latest event-study notebooks.</p>
+<p><a href="https://github.com/jauricestudios/norway-ttf-event-study">View technical repository ↗</a></p>
+<p>*Research status: Observational daily event-window study. Results should not be interpreted as isolated causal estimates of Norwegian outage impacts on TTF prices.</p>
+</section></main><footer><div class="shell foot"><span>Jaurice O’Connor · 2026</span><span>Independent research</span></div></footer></body></html>

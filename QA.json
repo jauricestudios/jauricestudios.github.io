@@ -1,0 +1,118 @@
+{
+  "local_references_checked": 102,
+  "missing": [],
+  "browser_checks": [
+    {
+      "file": "index.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": [],
+      "title": "Research in physical markets and risk | Jaurice O\u2019Connor"
+    },
+    {
+      "file": "research.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": [],
+      "title": "Research | Jaurice O\u2019Connor"
+    },
+    {
+      "file": "about.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": [],
+      "title": "About | Jaurice O\u2019Connor"
+    },
+    {
+      "file": "projects/us-lng-export-analysis.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": [],
+      "title": "US LNG exports: Asia\u2019s recovery and the changing supply base | Jaurice O\u2019Connor"
+    },
+    {
+      "file": "projects/b6-transmission-headroom.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": [],
+      "title": "B6 transmission headroom and Scottish wind balancing | Jaurice O\u2019Connor"
+    },
+    {
+      "file": "projects/norway-ttf-event-study.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": [],
+      "title": "Norwegian gas outages and TTF | Jaurice O\u2019Connor"
+    },
+    {
+      "file": "projects/uk-gas-balance/sources.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": [],
+      "title": "UK gas data references | Jaurice O\u2019Connor"
+    },
+    {
+      "file": "intro.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": [],
+      "title": "Research in physical markets and risk | Jaurice O\u2019Connor"
+    },
+    {
+      "file": "index.html",
+      "width": 390,
+      "overflow": false,
+      "broken": [],
+      "title": "Research in physical markets and risk | Jaurice O\u2019Connor"
+    },
+    {
+      "file": "research.html",
+      "width": 390,
+      "overflow": false,
+      "broken": [],
+      "title": "Research | Jaurice O\u2019Connor"
+    },
+    {
+      "file": "about.html",
+      "width": 390,
+      "overflow": false,
+      "broken": [],
+      "title": "About | Jaurice O\u2019Connor"
+    },
+    {
+      "file": "projects/us-lng-export-analysis.html",
+      "width": 390,
+      "overflow": false,
+      "broken": [],
+      "title": "US LNG exports: Asia\u2019s recovery and the changing supply base | Jaurice O\u2019Connor"
+    },
+    {
+      "file": "projects/b6-transmission-headroom.html",
+      "width": 390,
+      "overflow": false,
+      "broken": [],
+      "title": "B6 transmission headroom and Scottish wind balancing | Jaurice O\u2019Connor"
+    },
+    {
+      "file": "projects/norway-ttf-event-study.html",
+      "width": 390,
+      "overflow": false,
+      "broken": [],
+      "title": "Norwegian gas outages and TTF | Jaurice O\u2019Connor"
+    },
+    {
+      "file": "projects/uk-gas-balance/sources.html",
+      "width": 390,
+      "overflow": false,
+      "broken": [],
+      "title": "UK gas data references | Jaurice O\u2019Connor"
+    },
+    {
+      "file": "intro.html",
+      "width": 390,
+      "overflow": false,
+      "broken": [],
+      "title": "Research in physical markets and risk | Jaurice O\u2019Connor"
+    }
+  ]
+}

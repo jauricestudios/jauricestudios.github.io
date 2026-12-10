@@ -1,0 +1,24 @@
+format: jb-book
+root: intro
+
+parts:
+  - caption: Energy Research
+    chapters:
+      - file: projects/norway-ttf-event-study
+        title: Norwegian Gas Outages & TTF
+
+      - file: projects/b6-transmission-headroom
+        title: B6 Transmission Headroom
+
+      - file: projects/us-lng-export-analysis
+        title: US LNG Exports & Trade Flows
+
+  - caption: Data & Methods
+    chapters:
+      - file: projects/uk-gas-balance/sources
+        title: Data Sources
+
+  - caption: About
+    chapters:
+      - file: about
+        title: About
